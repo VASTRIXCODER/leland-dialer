@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── GNRG brand ─────────────────────────────────────────── */
+  --color-leaf-50: #f0faf3;
+  --color-leaf-100: #dcf4e4;
+  --color-leaf-200: #bbe8cb;
+  --color-leaf-300: #8cd8a8;
+  --color-leaf-400: #56c17e;
+  --color-leaf-500: #2ea85d;
+  --color-leaf-600: #1f8b49;
+  --color-leaf-700: #1b713d;
+  --color-leaf-800: #185a33;
+  --color-leaf-900: #14492b;
+  --color-leaf-950: #0a2a18;
+
+  --color-ink-950: #07150e;
+  --color-ink-900: #0b1f15;
+  --color-ink-800: #11291c;
+  --color-ink-700: #173524;
+  --color-ink-600: #1f4730;
+
+  --color-sun-200: #ffe9a8;
+  --color-sun-300: #ffd96a;
+  --color-sun-400: #ffc83d;
+  --color-sun-500: #f5b81e;
+  --color-sun-600: #d99a0b;
+  --color-sun-700: #b57d08;
+
+  --color-paper: #f4f7f4;
+  --color-card: #ffffff;
+  --color-line: #e3eae4;
+  --color-pine: #122017;
+  --color-moss: #51645a;
+  --color-sage: #7c8e84;
+
+  --font-display: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(16 38 24 / 0.05), 0 10px 28px -14px rgb(16 38 24 / 0.14);
+  --shadow-pop: 0 2px 6px rgb(7 21 14 / 0.12), 0 24px 60px -20px rgb(7 21 14 / 0.35);
+
+  --animate-rise: rise 0.36s cubic-bezier(0.21, 0.8, 0.32, 1) both;
+  --animate-pulse-soft: pulse-soft 2.2s ease-in-out infinite;
+  --animate-wave: wave 1.1s ease-in-out infinite;
+  --animate-ring: ring 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+  @keyframes wave {
+    0%, 100% { transform: scaleY(0.35); }
+    50% { transform: scaleY(1); }
+  }
+  @keyframes ring {
+    0% { box-shadow: 0 0 0 0 rgb(46 168 93 / 0.45); }
+    70% { box-shadow: 0 0 0 12px rgb(46 168 93 / 0); }
+    100% { box-shadow: 0 0 0 0 rgb(46 168 93 / 0); }
+  }
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-pine);
+  font-family: var(--font-body);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-leaf-200);
+  color: var(--color-ink-900);
+}
+
+/* thin elegant scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c2d0c5 transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #c2d0c5;
+  border-radius: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+}
+
+@utility card {
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-card);
+}
+
+@utility glow-panel {
+  background:
+    radial-gradient(120% 90% at 85% -10%, rgb(46 168 93 / 0.28) 0%, transparent 55%),
+    radial-gradient(90% 90% at -10% 110%, rgb(245 184 30 / 0.14) 0%, transparent 50%),
+    linear-gradient(150deg, var(--color-ink-800) 0%, var(--color-ink-950) 100%);
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility input-base {
+  width: 100%;
+  border: 1px solid var(--color-line);
+  border-radius: 0.625rem;
+  background: #fff;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: var(--color-pine);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  &::placeholder {
+    color: var(--color-sage);
+  }
+  &:focus {
+    border-color: var(--color-leaf-500);
+    box-shadow: 0 0 0 3px rgb(46 168 93 / 0.15);
+  }
+}
